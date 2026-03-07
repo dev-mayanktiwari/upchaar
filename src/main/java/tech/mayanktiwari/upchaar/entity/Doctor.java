@@ -50,6 +50,7 @@ public class Doctor extends BaseEntity {
 
   String licenseNumber;
 
+  @Builder.Default
   @Column(nullable = false)
   Boolean isApproved = false;
 

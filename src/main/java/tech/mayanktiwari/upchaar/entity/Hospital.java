@@ -46,12 +46,14 @@ public class Hospital extends BaseEntity {
   @Column(nullable = false)
   String email;
 
+  @Builder.Default
   @Column(nullable = false)
   Boolean isActive = true;
 
   @OneToOne(mappedBy = "hospital", cascade = CascadeType.ALL, orphanRemoval = true)
   HospitalAdmin hospitalAdmin;
 
+  @Builder.Default
   @OneToMany(mappedBy = "hospital", cascade = CascadeType.ALL)
   List<Doctor> doctors = new ArrayList<>();
 

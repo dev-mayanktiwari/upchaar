@@ -34,5 +34,5 @@ public class BaseEntity {
     Instant createdAt;
 
     @LastModifiedDate
-    Instant udpatedAt;
+    Instant updatedAt;
 }

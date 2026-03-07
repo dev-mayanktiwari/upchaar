@@ -1,3 +1,49 @@
 spring:
   application:
     name: upchaar
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:upchaar}
+    username: ${DB_USER:mayank}
+    password: ${DB_PASSWORD:mayank}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        jdbc.lob.non_contextual_creation: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:your-email@gmail.com}
+    password: ${MAIL_PASSWORD:your-email-password}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+mail:
+  isEnabled: ${IS_MAIL_ENABLED:false}
+  fromEmail: ${FROM_MAIL:upchaar@gmail.com}
+  fromName: ${FROM_NAME:Upchaar Support}
+
+server:
+  port: 3000
+
+logging:
+  level:
+    root: info
+    org.flywaydb: debug
+    org.hibernate.SQL: debug
+    org.hibernate.type.descriptor.sql.BasicBinder: trace
+    org.springframework.orm.jpa: debug

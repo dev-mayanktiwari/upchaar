@@ -8,6 +8,7 @@ import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -26,6 +27,12 @@ import lombok.experimental.FieldDefaults;
   name = "hospital_admins",
   indexes = {
     @Index(name = "idx_hospital_admin_user_id", columnList = "fk_user_id"),
+  },
+  uniqueConstraints = {
+    @UniqueConstraint(
+      name = "uk_hospital_admin_user_id",
+      columnNames = { "fk_user_id", "fk_hospital_id" }
+    ),
   }
 )
 @FieldDefaults(level = AccessLevel.PRIVATE)

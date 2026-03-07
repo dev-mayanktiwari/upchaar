@@ -12,6 +12,16 @@ public enum Error {
     HttpStatus.NOT_FOUND,
     1001,
     "record ::: {0} not found with identifier ::: {1}"
+  ),
+  record_already_exist(
+          HttpStatus.CONFLICT,
+          1002,
+          "record ::: {0} already exist with identifier ::: {1}"
+  ),
+  failed(
+          HttpStatus.INTERNAL_SERVER_ERROR,
+          1003,
+          "task ::: {0} processing failed due to ::: {1}"
   );
 
   private final HttpStatus status;

@@ -43,6 +43,7 @@ public class User extends BaseEntity {
   @Column(nullable = false)
   Role role;
 
+  @Builder.Default
   @Column(nullable = false)
   Boolean isActive = true;
 
