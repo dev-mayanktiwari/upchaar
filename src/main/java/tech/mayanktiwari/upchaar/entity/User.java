@@ -18,6 +18,9 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import tech.mayanktiwari.upchaar.common.constants.Role;
+import tech.mayanktiwari.upchaar.entity.doctor.Doctor;
+import tech.mayanktiwari.upchaar.entity.hospital.HospitalAdmin;
+import tech.mayanktiwari.upchaar.entity.patient.Patient;
 
 @Getter
 @Setter
@@ -46,6 +49,9 @@ public class User extends BaseEntity {
   @Builder.Default
   @Column(nullable = false)
   Boolean isActive = true;
+
+  @Builder.Default
+  Boolean profileComplete = false;
 
   @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
   HospitalAdmin hospitalAdmin;

@@ -1,4 +1,4 @@
-package tech.mayanktiwari.upchaar.entity;
+package tech.mayanktiwari.upchaar.entity.doctor;
 
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.fasterxml.jackson.databind.annotation.JsonNaming;
@@ -19,6 +19,9 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 import tech.mayanktiwari.upchaar.common.constants.Gender;
+import tech.mayanktiwari.upchaar.entity.BaseEntity;
+import tech.mayanktiwari.upchaar.entity.hospital.Hospital;
+import tech.mayanktiwari.upchaar.entity.User;
 
 @Getter
 @Setter

@@ -8,4 +8,7 @@ public final class GeneralConstants {
 
     public static final String USER = "user";
     public static final String SEND_NOTIFICATION_EMAIL = "sending-notification-email";
+    public static final String STATE_CITY_MAP = "states-cities.json";
+    public static final String STATE = "state";
+
 }
