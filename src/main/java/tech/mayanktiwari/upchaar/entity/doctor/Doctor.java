@@ -32,9 +32,9 @@ import tech.mayanktiwari.upchaar.entity.User;
 @Table(
   name = "doctors",
   indexes = {
-    @Index(name = "idx_doctors_user_id", columnList = "fk_user_id"),
-    @Index(name = "idx_doctors_hospital_id", columnList = "fk_hospital_id"),
-    @Index(name = "idx_doctors_approved", columnList = "is_approved"),
+    @Index(name = "idx_doctor_user_id", columnList = "fk_user_id"),
+    @Index(name = "idx_doctor_hospital_id", columnList = "fk_hospital_id"),
+    @Index(name = "idx_doctor_approved", columnList = "is_approved"),
   }
 )
 @FieldDefaults(level = AccessLevel.PRIVATE)
