@@ -1,4 +1,4 @@
-package tech.mayanktiwari.upchaar.service.notification.sender;
+package tech.mayanktiwari.upchaar.notification.notifier;
 
 import static tech.mayanktiwari.upchaar.common.constants.GeneralConstants.SEND_NOTIFICATION_EMAIL;
 import static tech.mayanktiwari.upchaar.common.exception.Error.failed;
@@ -14,35 +14,39 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.MailException;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
-import org.springframework.stereotype.Service;
-import tech.mayanktiwari.upchaar.service.notification.NotificationRequest;
-import tech.mayanktiwari.upchaar.service.notification.template.TemplateService;
+import org.springframework.stereotype.Component;
+import tech.mayanktiwari.upchaar.notification.NotificationChannel;
+import tech.mayanktiwari.upchaar.notification.NotificationRequest;
+import tech.mayanktiwari.upchaar.notification.template.TemplateService;
 
 @Slf4j
-@Service
+@Component
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class EmailINotificationSender implements INotificationSender {
+public class EmailNotifier extends AbstractNotifier {
 
-  @Value("${MAIL_ENABLED}")
+  @Value("${mail.isEnabled}")
   Boolean mailEnabled;
 
-  @Value("${FROM_EMAIL}")
+  @Value("${mail.fromEmail}")
   String fromEmail;
 
-  @Value("${FROM_NAME}")
+  @Value("${mail.fromName}")
   String fromName;
 
   JavaMailSender mailSender;
   TemplateService templateService;
 
   @Override
-  public void sendNotification(NotificationRequest request) {
-    String emailBody = templateService.renderTemplate(
+  protected String format(NotificationRequest request) {
+    return templateService.renderTemplate(
       request.getEvent().getTemplate(),
       request.getData()
     );
+  }
 
+  @Override
+  protected void dispatch(NotificationRequest request, String body) {
     if (!mailEnabled) {
       log.info(
         """
@@ -56,7 +60,7 @@ public class EmailINotificationSender implements INotificationSender {
         """,
         request.getRecipient(),
         request.getEvent().getSubject(),
-        emailBody
+        body
       );
       return;
     }
@@ -66,7 +70,7 @@ public class EmailINotificationSender implements INotificationSender {
       helper.setFrom(fromEmail, fromName);
       helper.setTo(request.getRecipient());
       helper.setSubject(request.getEvent().getSubject());
-      helper.setText(emailBody, true);
+      helper.setText(body, true);
 
       mailSender.send(message);
     } catch (

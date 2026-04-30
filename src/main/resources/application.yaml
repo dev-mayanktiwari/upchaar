@@ -40,6 +40,10 @@ mail:
 server:
   port: 3000
 
+jwt:
+  secret: ${JWT_SECRET:01KKTM7BVYTP3N23MYY1K33GEJ}
+  expiry-minutes: ${JWT_EXPIRY:50}
+
 logging:
   level:
     root: info

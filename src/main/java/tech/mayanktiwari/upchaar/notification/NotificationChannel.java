@@ -1,4 +1,4 @@
-package tech.mayanktiwari.upchaar.common.constants;
+package tech.mayanktiwari.upchaar.notification;
 
 public enum NotificationChannel {
     EMAIL,

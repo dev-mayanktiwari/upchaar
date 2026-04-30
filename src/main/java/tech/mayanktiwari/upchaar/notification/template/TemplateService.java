@@ -1,4 +1,4 @@
-package tech.mayanktiwari.upchaar.service.notification.template;
+package tech.mayanktiwari.upchaar.notification.template;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

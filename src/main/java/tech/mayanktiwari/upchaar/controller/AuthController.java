@@ -2,27 +2,34 @@ package tech.mayanktiwari.upchaar.controller;
 
 import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import tech.mayanktiwari.upchaar.common.response.GenericApiResponse;
+import tech.mayanktiwari.upchaar.dto.auth.UserLoginRequest;
+import tech.mayanktiwari.upchaar.dto.auth.UserLoginResponse;
 import tech.mayanktiwari.upchaar.dto.auth.UserRegisterRequest;
 import tech.mayanktiwari.upchaar.dto.auth.UserRegisterResponse;
-import tech.mayanktiwari.upchaar.service.UserService;
+import tech.mayanktiwari.upchaar.service.AuthService;
 
 import static tech.mayanktiwari.upchaar.common.response.ResponseBuilder.buildSuccessResponse;
 
 @RestController
-@RequestMapping("/api/v1/user")
+@RequestMapping("/api/v1/auth")
+@RequiredArgsConstructor
 public class AuthController {
 
-    @Autowired
-    private UserService userService;
+    private AuthService authService;
 
     @PostMapping("/register")
     public ResponseEntity<GenericApiResponse<UserRegisterResponse>> createUser(@RequestBody @Valid UserRegisterRequest userRegisterRequest) {
-        return buildSuccessResponse("user created successfully", userService.createUser(userRegisterRequest));
+        return buildSuccessResponse("user created successfully", authService.createUser(userRegisterRequest));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<GenericApiResponse<UserLoginResponse>> login(@RequestBody @Valid UserLoginRequest userLoginRequest) {
+        return buildSuccessResponse("log in successful", authService.loginUser(userLoginRequest));
     }
 }

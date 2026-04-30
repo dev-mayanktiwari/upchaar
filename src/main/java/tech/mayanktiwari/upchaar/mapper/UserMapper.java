@@ -10,7 +10,6 @@ import tech.mayanktiwari.upchaar.entity.User;
 public interface UserMapper {
 
     @Mapping(target = "passwordHash", ignore = true)
-    @Mapping(target = "role", expression = "java(Role.fromString(userRegisterRequest.getRole()))")
     @Mapping(target = "hospitalAdmin", ignore = true)
     @Mapping(target = "doctor", ignore = true)
     @Mapping(target = "patient", ignore = true)

@@ -1,5 +1,6 @@
 package tech.mayanktiwari.upchaar.controller;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,11 +15,12 @@ import java.util.List;
 import static tech.mayanktiwari.upchaar.common.constants.GeneralConstants.STATE;
 import static tech.mayanktiwari.upchaar.common.response.ResponseBuilder.buildSuccessResponse;
 
+
 @RestController
 @RequestMapping("/api/v1/helper")
+@RequiredArgsConstructor
 public class HelperController {
 
-    @Autowired
     JsonLocationProvider jsonLocationProvider;
 
     @GetMapping("/location/states")

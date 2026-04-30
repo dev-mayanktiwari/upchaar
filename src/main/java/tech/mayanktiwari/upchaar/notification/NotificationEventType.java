@@ -1,11 +1,11 @@
-package tech.mayanktiwari.upchaar.service.notification;
+package tech.mayanktiwari.upchaar.notification;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
 @Getter
 @RequiredArgsConstructor
-public enum NotificationEvent {
+public enum NotificationEventType {
 
     USER_REGISTERED("welcome to upchaar", "welcome");
 

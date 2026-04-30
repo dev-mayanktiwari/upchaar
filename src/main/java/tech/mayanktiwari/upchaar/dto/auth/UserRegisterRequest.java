@@ -8,6 +8,7 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
+import tech.mayanktiwari.upchaar.common.constants.Role;
 
 @Getter
 @Setter
@@ -27,5 +28,5 @@ public class UserRegisterRequest {
     regexp = "PATIENT|DOCTOR|HOSPITAL_ADMIN",
     message = "Role must be PATIENT, DOCTOR, or HOSPITAL_ADMIN"
   )
-  private String role;
+  private Role role;
 }
