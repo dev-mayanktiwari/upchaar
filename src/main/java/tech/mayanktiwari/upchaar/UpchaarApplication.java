@@ -11,5 +11,4 @@ public class UpchaarApplication {
     public static void main(String[] args) {
         SpringApplication.run(UpchaarApplication.class, args);
     }
-
 }

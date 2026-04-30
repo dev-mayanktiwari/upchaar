@@ -44,10 +44,6 @@ public class PatientChronicCondition extends BaseEntity {
     Severity severity;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(
-            name = "fk_patient_id",
-            nullable = false,
-            referencedColumnName = "id"
-    )
+    @JoinColumn(name = "fk_patient_id", nullable = false, referencedColumnName = "id")
     Patient patient;
 }

@@ -29,9 +29,7 @@ import tech.mayanktiwari.upchaar.entity.BaseEntity;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(
-        name = "patient_life_styles"
-)
+@Table(name = "patient_life_styles")
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @JsonNaming(value = PropertyNamingStrategies.SnakeCaseStrategy.class)
 public class PatientLifeStyle extends BaseEntity {
@@ -51,5 +49,4 @@ public class PatientLifeStyle extends BaseEntity {
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fk_patient_id", nullable = false, referencedColumnName = "id")
     Patient patient;
-
 }

@@ -28,37 +28,34 @@ import tech.mayanktiwari.upchaar.entity.patient.Patient;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(
-  name = "users",
-  indexes = { @Index(name = "idx_user_email", columnList = "email") }
-)
+@Table(name = "users", indexes = { @Index(name = "idx_user_email", columnList = "email") })
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @JsonNaming(value = PropertyNamingStrategies.SnakeCaseStrategy.class)
 public class User extends BaseEntity {
 
-  @Column(nullable = false, unique = true)
-  String email;
+    @Column(nullable = false, unique = true)
+    String email;
 
-  @Column(nullable = false)
-  String passwordHash;
+    @Column(nullable = false)
+    String passwordHash;
 
-  @Enumerated(EnumType.STRING)
-  @Column(nullable = false)
-  Role role;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    Role role;
 
-  @Builder.Default
-  @Column(nullable = false)
-  Boolean isActive = true;
+    @Builder.Default
+    @Column(nullable = false)
+    Boolean isActive = true;
 
-  @Builder.Default
-  Boolean profileComplete = false;
+    @Builder.Default
+    Boolean profileComplete = false;
 
-  @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
-  HospitalAdmin hospitalAdmin;
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    HospitalAdmin hospitalAdmin;
 
-  @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
-  Doctor doctor;
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    Doctor doctor;
 
-  @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
-  Patient patient;
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    Patient patient;
 }

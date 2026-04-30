@@ -12,45 +12,26 @@ import tech.mayanktiwari.upchaar.common.response.GenericApiResponse;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-  @ExceptionHandler(ManagerException.class)
-  public ResponseEntity<GenericApiResponse<Void>> handleManagerException(
-    ManagerException ex
-  ) {
-    log.error("encountered manager exception ::: ", ex);
-    return ResponseEntity.status(ex.getStatus()).body(
-      GenericApiResponse.error(
-        ex.getMessage(),
-        ex.getError(),
-        ex.getErrorCode()
-      )
-    );
-  }
+    @ExceptionHandler(ManagerException.class)
+    public ResponseEntity<GenericApiResponse<Void>> handleManagerException(ManagerException ex) {
+        log.error("encountered manager exception ::: ", ex);
+        return ResponseEntity.status(ex.getStatus()).body(
+            GenericApiResponse.error(ex.getMessage(), ex.getError(), ex.getErrorCode())
+        );
+    }
 
-  @ExceptionHandler(MethodArgumentNotValidException.class)
-  public ResponseEntity<GenericApiResponse<Void>> handleValidationException(
-    MethodArgumentNotValidException ex
-  ) {
-    String message = Objects.requireNonNull(
-      ex.getBindingResult().getFieldError()
-    ).getDefaultMessage();
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<GenericApiResponse<Void>> handleValidationException(MethodArgumentNotValidException ex) {
+        String message = Objects.requireNonNull(ex.getBindingResult().getFieldError()).getDefaultMessage();
 
-    return ResponseEntity.badRequest()
-      .body(GenericApiResponse.error(message, "VALIDATION_ERROR", 4000));
-  }
+        return ResponseEntity.badRequest().body(GenericApiResponse.error(message, "VALIDATION_ERROR", 4000));
+    }
 
-  @ExceptionHandler(Exception.class)
-  public ResponseEntity<GenericApiResponse<Void>> handleUnhandledException(
-    Exception ex
-  ) {
-    log.error("Unhandled exception occurred", ex);
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<GenericApiResponse<Void>> handleUnhandledException(Exception ex) {
+        log.error("Unhandled exception occurred", ex);
 
-    return ResponseEntity.internalServerError()
-      .body(
-        GenericApiResponse.error(
-          "something went wrong",
-          "INTERNAL_SERVER_ERROR",
-          5000
-        )
-      );
-  }
+        return ResponseEntity.internalServerError()
+            .body(GenericApiResponse.error("something went wrong", "INTERNAL_SERVER_ERROR", 5000));
+    }
 }

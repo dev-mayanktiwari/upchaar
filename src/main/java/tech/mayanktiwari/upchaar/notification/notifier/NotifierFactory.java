@@ -7,10 +7,9 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class NotifierFactory {
 
-  private final NotifierRegistry notifierRegistry;
+    private final NotifierRegistry notifierRegistry;
 
-  public Notifier create(String channel) {
-    return notifierRegistry.lookup(channel).get();
-  }
-
+    public Notifier create(String channel) {
+        return notifierRegistry.lookup(channel).get();
+    }
 }

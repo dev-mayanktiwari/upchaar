@@ -7,14 +7,14 @@ import org.springframework.stereotype.Component;
 @Component
 public class PasswordService {
 
-  @Autowired
-  PasswordEncoder passwordEncoder;
+    @Autowired
+    PasswordEncoder passwordEncoder;
 
-  public String encode(String rawPassword) {
-    return passwordEncoder.encode(rawPassword);
-  }
+    public String encode(String rawPassword) {
+        return passwordEncoder.encode(rawPassword);
+    }
 
-  public boolean matches(String rawPassword, String encodedPassword) {
-    return passwordEncoder.matches(rawPassword, encodedPassword);
-  }
+    public boolean matches(String rawPassword, String encodedPassword) {
+        return passwordEncoder.matches(rawPassword, encodedPassword);
+    }
 }

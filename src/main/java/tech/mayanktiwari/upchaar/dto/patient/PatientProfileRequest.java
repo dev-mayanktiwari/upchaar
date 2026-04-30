@@ -8,6 +8,8 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import java.time.LocalDate;
+import java.util.List;
 import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Data;
@@ -18,9 +20,6 @@ import tech.mayanktiwari.upchaar.common.constants.Gender;
 import tech.mayanktiwari.upchaar.common.constants.MedicalDataSource;
 import tech.mayanktiwari.upchaar.common.constants.Severity;
 import tech.mayanktiwari.upchaar.common.constants.SubstanceUseFrequency;
-
-import java.time.LocalDate;
-import java.util.List;
 
 @Data
 @Builder

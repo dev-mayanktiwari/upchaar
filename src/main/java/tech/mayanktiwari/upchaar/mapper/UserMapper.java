@@ -6,9 +6,8 @@ import tech.mayanktiwari.upchaar.dto.auth.UserRegisterRequest;
 import tech.mayanktiwari.upchaar.dto.auth.UserRegisterResponse;
 import tech.mayanktiwari.upchaar.entity.User;
 
-@Mapper(componentModel = "spring", uses = {}, imports = {tech.mayanktiwari.upchaar.common.constants.Role.class})
+@Mapper(componentModel = "spring", uses = {}, imports = { tech.mayanktiwari.upchaar.common.constants.Role.class })
 public interface UserMapper {
-
     @Mapping(target = "passwordHash", ignore = true)
     @Mapping(target = "hospitalAdmin", ignore = true)
     @Mapping(target = "doctor", ignore = true)

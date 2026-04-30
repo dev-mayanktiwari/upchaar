@@ -27,10 +27,11 @@ import tech.mayanktiwari.upchaar.entity.BaseEntity;
 @NoArgsConstructor
 @Builder
 @Entity
-@Table(name = "patient_medications",
+@Table(
+    name = "patient_medications",
     indexes = {
         @Index(name = "idx_patient_medications_patient_id", columnList = "fk_patient_id"),
-            @Index(name = "idx_patient_medications_active", columnList = "is_active")
+        @Index(name = "idx_patient_medications_active", columnList = "is_active"),
     }
 )
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -39,6 +40,7 @@ public class PatientMedication extends BaseEntity {
 
     @Column(nullable = false)
     String medicineName;
+
     String dosage;
     String frequency;
 
@@ -52,6 +54,4 @@ public class PatientMedication extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fk_patient_id", nullable = false, referencedColumnName = "id")
     Patient patient;
-
-
 }

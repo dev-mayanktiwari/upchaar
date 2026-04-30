@@ -19,30 +19,22 @@ import lombok.experimental.FieldDefaults;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class GenericApiResponse<T> {
 
-  boolean success;
-  String message;
-  String error;
-  Integer errorCode;
-  T data;
+    boolean success;
+    String message;
+    String error;
+    Integer errorCode;
+    T data;
 
-  public static <T> GenericApiResponse<T> success(String message, T data) {
-    return GenericApiResponse.<T>builder()
-      .success(true)
-      .message(message)
-      .data(data)
-      .build();
-  }
+    public static <T> GenericApiResponse<T> success(String message, T data) {
+        return GenericApiResponse.<T>builder().success(true).message(message).data(data).build();
+    }
 
-  public static <T> GenericApiResponse<T> error(
-    String message,
-    String error,
-    int errorCode
-  ) {
-    return GenericApiResponse.<T>builder()
-      .success(false)
-      .message(message)
-      .error(error)
-      .errorCode(errorCode)
-      .build();
-  }
+    public static <T> GenericApiResponse<T> error(String message, String error, int errorCode) {
+        return GenericApiResponse.<T>builder()
+            .success(false)
+            .message(message)
+            .error(error)
+            .errorCode(errorCode)
+            .build();
+    }
 }

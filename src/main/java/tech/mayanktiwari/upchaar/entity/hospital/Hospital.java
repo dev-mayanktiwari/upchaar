@@ -26,38 +26,36 @@ import tech.mayanktiwari.upchaar.entity.doctor.Doctor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(
-  name = "hospitals"
-)
+@Table(name = "hospitals")
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @JsonNaming(value = PropertyNamingStrategies.SnakeCaseStrategy.class)
 public class Hospital extends BaseEntity {
 
-  @Column(nullable = false)
-  String hospitalName;
+    @Column(nullable = false)
+    String hospitalName;
 
-  @Column(nullable = false)
-  String address;
+    @Column(nullable = false)
+    String address;
 
-  @Column(nullable = false)
-  String city;
+    @Column(nullable = false)
+    String city;
 
-  @Column(nullable = false)
-  String phone;
+    @Column(nullable = false)
+    String phone;
 
-  @Column(nullable = false)
-  String email;
+    @Column(nullable = false)
+    String email;
 
-  @Builder.Default
-  @Column(nullable = false)
-  Boolean isActive = true;
+    @Builder.Default
+    @Column(nullable = false)
+    Boolean isActive = true;
 
-  @OneToOne(mappedBy = "hospital", cascade = CascadeType.ALL, orphanRemoval = true)
-  HospitalAdmin hospitalAdmin;
+    @OneToOne(mappedBy = "hospital", cascade = CascadeType.ALL, orphanRemoval = true)
+    HospitalAdmin hospitalAdmin;
 
-  @Builder.Default
-  @OneToMany(mappedBy = "hospital", cascade = CascadeType.ALL)
-  List<Doctor> doctors = new ArrayList<>();
+    @Builder.Default
+    @OneToMany(mappedBy = "hospital", cascade = CascadeType.ALL)
+    List<Doctor> doctors = new ArrayList<>();
 
-  String hospitalRegistrationNumber;
+    String hospitalRegistrationNumber;
 }

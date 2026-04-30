@@ -19,51 +19,45 @@ import tech.mayanktiwari.upchaar.entity.User;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class JwtService {
 
-  @Value("${jwt.secret}")
-  String secret;
+    @Value("${jwt.secret}")
+    String secret;
 
-  @Value("${jwt.expiry-minutes}")
-  int expiryMinutes;
+    @Value("${jwt.expiry-minutes}")
+    int expiryMinutes;
 
-  SecretKey key() {
-    return Keys.hmacShaKeyFor(secret.getBytes());
-  }
-
-  public String generateToken(User user) {
-    return Jwts.builder()
-      .subject(user.getId())
-      .claim(ROLE, user.getRole().name())
-      .claim(EMAIL, user.getEmail())
-      .issuedAt(new Date())
-      .expiration(
-        new Date(System.currentTimeMillis() + (long) expiryMinutes * 60 * 1000)
-      )
-      .signWith(key())
-      .compact();
-  }
-
-  public Claims extractClaims(String token) {
-    return Jwts.parser()
-      .verifyWith(key())
-      .build()
-      .parseSignedClaims(token)
-      .getPayload();
-  }
-
-  public String extractUserId(String token) {
-    return extractClaims(token).getSubject();
-  }
-
-  public String extractEmail(String token) {
-    return extractClaims(token).get(EMAIL, String.class);
-  }
-
-  public boolean isValid(String token) {
-    try {
-      extractClaims(token);
-      return true;
-    } catch (JwtException e) {
-      return false;
+    SecretKey key() {
+        return Keys.hmacShaKeyFor(secret.getBytes());
     }
-  }
+
+    public String generateToken(User user) {
+        return Jwts.builder()
+            .subject(user.getId())
+            .claim(ROLE, user.getRole().name())
+            .claim(EMAIL, user.getEmail())
+            .issuedAt(new Date())
+            .expiration(new Date(System.currentTimeMillis() + (long) expiryMinutes * 60 * 1000))
+            .signWith(key())
+            .compact();
+    }
+
+    public Claims extractClaims(String token) {
+        return Jwts.parser().verifyWith(key()).build().parseSignedClaims(token).getPayload();
+    }
+
+    public String extractUserId(String token) {
+        return extractClaims(token).getSubject();
+    }
+
+    public String extractEmail(String token) {
+        return extractClaims(token).get(EMAIL, String.class);
+    }
+
+    public boolean isValid(String token) {
+        try {
+            extractClaims(token);
+            return true;
+        } catch (JwtException e) {
+            return false;
+        }
+    }
 }

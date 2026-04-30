@@ -13,24 +13,15 @@ import tech.mayanktiwari.upchaar.notification.NotificationEventType;
 @Component
 public class NotificationRequestMapperRegistry {
 
-  private final Map<NotificationEventType, NotificationRequestMapper> MAP;
+    private final Map<NotificationEventType, NotificationRequestMapper> MAP;
 
-  public NotificationRequestMapperRegistry(
-    List<NotificationRequestMapper> mappers
-  ) {
-    this.MAP = mappers
-      .stream()
-      .collect(
-        Collectors.toMap(
-          NotificationRequestMapper::supports,
-          Function.identity()
-        )
-      );
-  }
+    public NotificationRequestMapperRegistry(List<NotificationRequestMapper> mappers) {
+        this.MAP = mappers.stream().collect(Collectors.toMap(NotificationRequestMapper::supports, Function.identity()));
+    }
 
-  public NotificationRequestMapper get(NotificationEventType type) {
-    return Optional.ofNullable(MAP.get(type)).orElseThrow(
-      () -> record_not_found.build("NOTIFICATION_REQUEST_MAPPER", type.name())
-    );
-  }
+    public NotificationRequestMapper get(NotificationEventType type) {
+        return Optional.ofNullable(MAP.get(type)).orElseThrow(() ->
+            record_not_found.build("NOTIFICATION_REQUEST_MAPPER", type.name())
+        );
+    }
 }

@@ -31,23 +31,19 @@ import tech.mayanktiwari.upchaar.entity.BaseEntity;
 @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 public class PatientSurgery extends BaseEntity {
 
-  @Column(nullable = false)
-  String procedureName;
+    @Column(nullable = false)
+    String procedureName;
 
-  @Column(nullable = false)
-  Integer year;
+    @Column(nullable = false)
+    Integer year;
 
-  @Enumerated(EnumType.STRING)
-  @Column(nullable = false)
-  MedicalDataSource source;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    MedicalDataSource source;
 
-  String notes;
+    String notes;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(
-    name = "fk_patient_id",
-    nullable = false,
-    referencedColumnName = "id"
-  )
-  Patient patient;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "fk_patient_id", nullable = false, referencedColumnName = "id")
+    Patient patient;
 }

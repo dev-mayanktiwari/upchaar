@@ -7,32 +7,28 @@ import tech.mayanktiwari.upchaar.notification.NotificationRequest;
 @Slf4j
 public abstract class AbstractNotifier implements Notifier {
 
-  @Override
-  public final void send(NotificationRequest request) {
-    if (!validate(request.getRecipient())) {
-      log.error("[SKIP] invalid ::: {}", request.getRecipient());
-      return;
+    @Override
+    public final void send(NotificationRequest request) {
+        if (!validate(request.getRecipient())) {
+            log.error("[SKIP] invalid ::: {}", request.getRecipient());
+            return;
+        }
+
+        String formatted = format(request);
+        dispatch(request, formatted);
+
+        log(request.getRecipient());
     }
 
-    String formatted = format(request);
-    dispatch(request, formatted);
+    protected boolean validate(String to) {
+        return Objects.nonNull(to) && !to.isBlank();
+    }
 
-    log(request.getRecipient());
-  }
+    protected abstract String format(NotificationRequest request);
 
-  protected boolean validate(String to) {
-    return Objects.nonNull(to) && !to.isBlank();
-  }
+    protected abstract void dispatch(NotificationRequest request, String formatted);
 
-  protected abstract String format(NotificationRequest request);
-
-  protected abstract void dispatch(NotificationRequest request, String formatted);
-
-  protected void log(String to) {
-    log.info(
-      "[NOTIFICATION] notifier ::: {} recipient ::: {}",
-      getClass().getSimpleName(),
-      to
-    );
-  }
+    protected void log(String to) {
+        log.info("[NOTIFICATION] notifier ::: {} recipient ::: {}", getClass().getSimpleName(), to);
+    }
 }

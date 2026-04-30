@@ -1,6 +1,5 @@
 package tech.mayanktiwari.upchaar.common.constants;
 
-
 public enum SubstanceUseFrequency {
     NEVER,
     FORMER,

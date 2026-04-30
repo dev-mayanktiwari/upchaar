@@ -15,6 +15,4 @@ public class NotificationService {
         Notifier base = notifierFactory.create(request.getChannel().name());
         base.send(request);
     }
-
 }
-

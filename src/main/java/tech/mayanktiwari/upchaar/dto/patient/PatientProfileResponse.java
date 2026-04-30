@@ -2,6 +2,8 @@ package tech.mayanktiwari.upchaar.dto.patient;
 
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.fasterxml.jackson.databind.annotation.JsonNaming;
+import java.time.LocalDate;
+import java.util.List;
 import lombok.AccessLevel;
 import lombok.Builder;
 import lombok.Data;
@@ -12,9 +14,6 @@ import tech.mayanktiwari.upchaar.common.constants.Gender;
 import tech.mayanktiwari.upchaar.common.constants.MedicalDataSource;
 import tech.mayanktiwari.upchaar.common.constants.Severity;
 import tech.mayanktiwari.upchaar.common.constants.SubstanceUseFrequency;
-
-import java.time.LocalDate;
-import java.util.List;
 
 @Data
 @Builder
@@ -45,6 +44,7 @@ public class PatientProfileResponse {
     @FieldDefaults(level = AccessLevel.PRIVATE)
     @JsonNaming(value = PropertyNamingStrategies.SnakeCaseStrategy.class)
     public static class PatientLifeStyleResponse {
+
         SubstanceUseFrequency alcoholStatus;
         SubstanceUseFrequency smokingStatus;
         ActivityLevel activityStatus;
@@ -55,6 +55,7 @@ public class PatientProfileResponse {
     @FieldDefaults(level = AccessLevel.PRIVATE)
     @JsonNaming(value = PropertyNamingStrategies.SnakeCaseStrategy.class)
     public static class PatientAllergyResponse {
+
         String allergenName;
         Severity severity;
         String notes;
@@ -65,6 +66,7 @@ public class PatientProfileResponse {
     @FieldDefaults(level = AccessLevel.PRIVATE)
     @JsonNaming(value = PropertyNamingStrategies.SnakeCaseStrategy.class)
     public static class PatientMedicationResponse {
+
         String medicineName;
         String dosage;
         String frequency;
@@ -72,12 +74,12 @@ public class PatientProfileResponse {
         MedicalDataSource source;
     }
 
-
     @Data
     @Builder
     @FieldDefaults(level = AccessLevel.PRIVATE)
     @JsonNaming(value = PropertyNamingStrategies.SnakeCaseStrategy.class)
     public static class PatientSurgeryResponse {
+
         String procedureName;
         Integer year;
         MedicalDataSource source;
@@ -89,6 +91,7 @@ public class PatientProfileResponse {
     @FieldDefaults(level = AccessLevel.PRIVATE)
     @JsonNaming(value = PropertyNamingStrategies.SnakeCaseStrategy.class)
     public static class PatientChronicConditionResponse {
+
         String conditionName;
         Severity severity;
         MedicalDataSource source;

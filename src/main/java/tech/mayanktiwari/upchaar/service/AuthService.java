@@ -24,51 +24,48 @@ import tech.mayanktiwari.upchaar.utils.PasswordService;
 @RequiredArgsConstructor
 public class AuthService {
 
-  UserRepository userRepository;
-  PasswordService passwordService;
-  UserMapper userMapper;
-  ApplicationEventPublisher eventPublisher;
-  JwtService jwtService;
+    UserRepository userRepository;
+    PasswordService passwordService;
+    UserMapper userMapper;
+    ApplicationEventPublisher eventPublisher;
+    JwtService jwtService;
 
-  @Transactional
-  public UserRegisterResponse createUser(UserRegisterRequest request) {
-    if (userRepository.existsByEmail(request.getEmail())) {
-      throw record_already_exist.build(USER, request.getEmail());
+    @Transactional
+    public UserRegisterResponse createUser(UserRegisterRequest request) {
+        if (userRepository.existsByEmail(request.getEmail())) {
+            throw record_already_exist.build(USER, request.getEmail());
+        }
+
+        User user = userMapper.toRegisterEntity(request);
+        user.setPasswordHash(passwordService.encode(request.getPassword()));
+
+        User saved = userRepository.save(user);
+
+        eventPublisher.publishEvent(
+            UserRegisteredEvent.builder()
+                .userId(user.getId())
+                .email(saved.getEmail())
+                .name(saved.getEmail().split("@")[0])
+                .build()
+        );
+
+        return userMapper.toRegisterResponse(saved);
     }
 
-    User user = userMapper.toRegisterEntity(request);
-    user.setPasswordHash(passwordService.encode(request.getPassword()));
+    @Transactional
+    public UserLoginResponse loginUser(UserLoginRequest request) {
+        User user = userRepository
+            .findByEmail(request.getEmail())
+            .orElseThrow(() -> record_not_found.build(USER, EMAIL));
 
-    User saved = userRepository.save(user);
+        if (!user.getIsActive() || !passwordService.matches(request.getPassword(), user.getPasswordHash())) {
+            throw record_not_found.build(USER, EMAIL);
+        }
 
-    eventPublisher.publishEvent(
-      UserRegisteredEvent.builder()
-        .userId(user.getId())
-        .email(saved.getEmail())
-        .name(saved.getEmail().split("@")[0])
-        .build()
-    );
-
-    return userMapper.toRegisterResponse(saved);
-  }
-
-  @Transactional
-  public UserLoginResponse loginUser(UserLoginRequest request) {
-    User user = userRepository
-      .findByEmail(request.getEmail())
-      .orElseThrow(() -> record_not_found.build(USER, EMAIL));
-
-    if (
-      !user.getIsActive() ||
-      !passwordService.matches(request.getPassword(), user.getPasswordHash())
-    ) {
-      throw record_not_found.build(USER, EMAIL);
+        return UserLoginResponse.builder()
+            .token(jwtService.generateToken(user))
+            .role(user.getRole())
+            .profileComplete(user.getProfileComplete())
+            .build();
     }
-
-    return UserLoginResponse.builder()
-      .token(jwtService.generateToken(user))
-      .role(user.getRole())
-      .profileComplete(user.getProfileComplete())
-      .build();
-  }
 }

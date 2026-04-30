@@ -13,5 +13,4 @@ public class UserLoginResponse {
     private String token;
     private Role role;
     private Boolean profileComplete;
-
 }

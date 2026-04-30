@@ -27,10 +27,10 @@ import tech.mayanktiwari.upchaar.entity.BaseEntity;
 @NoArgsConstructor
 @Builder
 @Entity
-@Table(name = "patient_allergies",
-indexes = {
-        @Index(name = "idx_patient_allergies_patient_id", columnList = "fk_patient_id")
-})
+@Table(
+    name = "patient_allergies",
+    indexes = { @Index(name = "idx_patient_allergies_patient_id", columnList = "fk_patient_id") }
+)
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 public class PatientAllergy extends BaseEntity {
@@ -46,5 +46,4 @@ public class PatientAllergy extends BaseEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "fk_patient_id", nullable = false, referencedColumnName = "id")
     Patient patient;
-
 }

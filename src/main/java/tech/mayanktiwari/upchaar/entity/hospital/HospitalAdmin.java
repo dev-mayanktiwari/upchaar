@@ -26,37 +26,24 @@ import tech.mayanktiwari.upchaar.entity.User;
 @NoArgsConstructor
 @Entity
 @Table(
-  name = "hospital_admins",
-  indexes = {
-    @Index(name = "idx_hospital_admin_user_id", columnList = "fk_user_id"),
-  },
-  uniqueConstraints = {
-    @UniqueConstraint(
-      name = "uk_hospital_admin_user_id",
-      columnNames = { "fk_user_id", "fk_hospital_id" }
-    ),
-  }
+    name = "hospital_admins",
+    indexes = { @Index(name = "idx_hospital_admin_user_id", columnList = "fk_user_id") },
+    uniqueConstraints = {
+        @UniqueConstraint(name = "uk_hospital_admin_user_id", columnNames = { "fk_user_id", "fk_hospital_id" }),
+    }
 )
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @JsonNaming(value = PropertyNamingStrategies.SnakeCaseStrategy.class)
 public class HospitalAdmin extends BaseEntity {
 
-  @Column(nullable = false)
-  String adminName;
+    @Column(nullable = false)
+    String adminName;
 
-  @OneToOne
-  @JoinColumn(
-    name = "fk_user_id",
-    nullable = false,
-    referencedColumnName = "id"
-  )
-  User user;
+    @OneToOne
+    @JoinColumn(name = "fk_user_id", nullable = false, referencedColumnName = "id")
+    User user;
 
-  @OneToOne
-  @JoinColumn(
-    name = "fk_hospital_id",
-    nullable = false,
-    referencedColumnName = "id"
-  )
-  Hospital hospital;
+    @OneToOne
+    @JoinColumn(name = "fk_hospital_id", nullable = false, referencedColumnName = "id")
+    Hospital hospital;
 }

@@ -15,18 +15,15 @@ import tech.mayanktiwari.upchaar.common.constants.Role;
 @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 public class UserRegisterRequest {
 
-  @NotBlank(message = "email is required")
-  @Email(message = "invalid email")
-  private String email;
+    @NotBlank(message = "email is required")
+    @Email(message = "invalid email")
+    private String email;
 
-  @NotBlank(message = "password is required")
-  @Size(min = 8, message = "password must be at least 8 characters long")
-  private String password;
+    @NotBlank(message = "password is required")
+    @Size(min = 8, message = "password must be at least 8 characters long")
+    private String password;
 
-  @NotBlank(message = "role is required")
-  @Pattern(
-    regexp = "PATIENT|DOCTOR|HOSPITAL_ADMIN",
-    message = "Role must be PATIENT, DOCTOR, or HOSPITAL_ADMIN"
-  )
-  private Role role;
+    @NotBlank(message = "role is required")
+    @Pattern(regexp = "PATIENT|DOCTOR|HOSPITAL_ADMIN", message = "Role must be PATIENT, DOCTOR, or HOSPITAL_ADMIN")
+    private Role role;
 }

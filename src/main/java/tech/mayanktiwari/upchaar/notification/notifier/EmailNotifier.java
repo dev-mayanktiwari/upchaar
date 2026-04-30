@@ -25,63 +25,54 @@ import tech.mayanktiwari.upchaar.notification.template.TemplateService;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class EmailNotifier extends AbstractNotifier {
 
-  @Value("${mail.isEnabled}")
-  Boolean mailEnabled;
+    @Value("${mail.isEnabled}")
+    Boolean mailEnabled;
 
-  @Value("${mail.fromEmail}")
-  String fromEmail;
+    @Value("${mail.fromEmail}")
+    String fromEmail;
 
-  @Value("${mail.fromName}")
-  String fromName;
+    @Value("${mail.fromName}")
+    String fromName;
 
-  JavaMailSender mailSender;
-  TemplateService templateService;
+    JavaMailSender mailSender;
+    TemplateService templateService;
 
-  @Override
-  protected String format(NotificationRequest request) {
-    return templateService.renderTemplate(
-      request.getEvent().getTemplate(),
-      request.getData()
-    );
-  }
-
-  @Override
-  protected void dispatch(NotificationRequest request, String body) {
-    if (!mailEnabled) {
-      log.info(
-        """
-        ╔══════════════════════════════════════╗
-        ║           EMAIL (console mode)       ║
-        ╠══════════════════════════════════════╣
-        ║ to:      {}                          ║
-        ║ subject: {}                          ║
-        ║ body:    {}                          ║
-        ╚══════════════════════════════════════╝
-        """,
-        request.getRecipient(),
-        request.getEvent().getSubject(),
-        body
-      );
-      return;
+    @Override
+    protected String format(NotificationRequest request) {
+        return templateService.renderTemplate(request.getEvent().getTemplate(), request.getData());
     }
-    MimeMessage message = mailSender.createMimeMessage();
-    try {
-      MimeMessageHelper helper = new MimeMessageHelper(message, true);
-      helper.setFrom(fromEmail, fromName);
-      helper.setTo(request.getRecipient());
-      helper.setSubject(request.getEvent().getSubject());
-      helper.setText(body, true);
 
-      mailSender.send(message);
-    } catch (
-      MailException | MessagingException | UnsupportedEncodingException e
-    ) {
-      log.error(
-        "failed to send email notification for event ::: {}",
-        request.getEvent(),
-        e
-      );
-      throw failed.build(SEND_NOTIFICATION_EMAIL, e.getMessage());
+    @Override
+    protected void dispatch(NotificationRequest request, String body) {
+        if (!mailEnabled) {
+            log.info(
+                """
+                ╔══════════════════════════════════════╗
+                ║           EMAIL (console mode)       ║
+                ╠══════════════════════════════════════╣
+                ║ to:      {}                          ║
+                ║ subject: {}                          ║
+                ║ body:    {}                          ║
+                ╚══════════════════════════════════════╝
+                """,
+                request.getRecipient(),
+                request.getEvent().getSubject(),
+                body
+            );
+            return;
+        }
+        MimeMessage message = mailSender.createMimeMessage();
+        try {
+            MimeMessageHelper helper = new MimeMessageHelper(message, true);
+            helper.setFrom(fromEmail, fromName);
+            helper.setTo(request.getRecipient());
+            helper.setSubject(request.getEvent().getSubject());
+            helper.setText(body, true);
+
+            mailSender.send(message);
+        } catch (MailException | MessagingException | UnsupportedEncodingException e) {
+            log.error("failed to send email notification for event ::: {}", request.getEvent(), e);
+            throw failed.build(SEND_NOTIFICATION_EMAIL, e.getMessage());
+        }
     }
-  }
 }

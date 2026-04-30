@@ -15,19 +15,12 @@ import tech.mayanktiwari.upchaar.repository.UserRepository;
 @RequiredArgsConstructor
 public class CustomUserDetailsService implements UserDetailsService {
 
-  private UserRepository userRepository;
+    private UserRepository userRepository;
 
-  @Override
-  public UserDetails loadUserByUsername(String email) {
-    User user = userRepository
-      .findByEmail(email)
-      .orElseThrow(() -> record_not_found.build(USER, EMAIL));
+    @Override
+    public UserDetails loadUserByUsername(String email) {
+        User user = userRepository.findByEmail(email).orElseThrow(() -> record_not_found.build(USER, EMAIL));
 
-    return new UserPrincipal(
-      user.getId(),
-      user.getEmail(),
-      user.getPasswordHash(),
-      user.getRole()
-    );
-  }
+        return new UserPrincipal(user.getId(), user.getEmail(), user.getPasswordHash(), user.getRole());
+    }
 }
